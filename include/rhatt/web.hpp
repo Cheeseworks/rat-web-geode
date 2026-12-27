@@ -1,6 +1,6 @@
 #pragma once
 
-#include "strings.hpp"
+#include "web/strings.hpp"
 
 #include <Geode/utils/web.hpp>
 
