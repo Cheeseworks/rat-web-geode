@@ -52,28 +52,6 @@ WebRes request::parse(web::WebResponse const& res) {
     return std::move(resp).unwrap();
 }
 
-web::WebRequest request::base() {
-    auto mod = Mod::get();
-    auto loader = Loader::get();
-
-    return web::WebRequest()
-        .userAgent(
-            fmt::format(
-                "{}/{} ({}, Geode {}, GD {})",
-                string::remove(mod->getName(), " "),
-                mod->getVersion().toVString(false),
-                platform::getString(),
-                loader->getVersion(),
-                loader->getGameVersion()
-            )
-        )
-        .timeout(asp::Duration::fromSecs(15));
-}
-
-web::WebRequest request::setBytes(geode::utils::web::WebRequest other, ByteVector data) {
-    return other.body(std::move(data));
-}
-
 matjson::Value& WebRes::getPayloadValue() & noexcept {
     return m_impl->payload;
 }
