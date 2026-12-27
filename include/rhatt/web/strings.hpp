@@ -8,7 +8,7 @@ namespace cw {
 
         namespace internal {
             template <ConstexprString Prefix, char Sep, ConstexprString Lit>
-            consteval auto join() {
+            consteval auto concat() {
                 return ConstexprString<>::toLiteral([] {
                     ConstexprString<> s;
                     s.push(std::string_view{ Prefix.data(), Prefix.size() });
